@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://qwklad4pqyde"]
+
+[ext_resource type="ArrayMesh" uid="uid://dupnygv27cys5" path="res://models/props/Pew.obj" id="1_lw6an"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lw6an"]
+size = Vector3(1.31152, 1.61987, 5.06801)
+
+[node name="Pew" type="MeshInstance3D"]
+mesh = ExtResource("1_lw6an")
+
+[node name="Pewbody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pewbody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155762, -0.0623779, -0.019783)
+shape = SubResource("BoxShape3D_lw6an")

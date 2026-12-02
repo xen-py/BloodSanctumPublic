@@ -1,0 +1,92 @@
+[gd_scene load_steps=14 format=3 uid="uid://b12vjrqgyua4t"]
+
+[ext_resource type="Script" uid="uid://rmphe5r80db7" path="res://scripts/player/PlayerController.cs" id="1_v4wgf"]
+[ext_resource type="Script" uid="uid://cadn1eb5f4qit" path="res://scripts/player/PlacementRaycast.cs" id="2_hkwid"]
+[ext_resource type="PackedScene" uid="uid://8i2eng4c5g8s" path="res://prefabs/towers/crossbow_tower.tscn" id="3_5ea1n"]
+[ext_resource type="Material" uid="uid://begl6d1j5nae1" path="res://materials/ValidPlacementMat.tres" id="4_gnu8a"]
+[ext_resource type="Material" uid="uid://dgdwa5a2vnb7r" path="res://materials/InvalidPlacementMat.tres" id="5_1q60o"]
+[ext_resource type="PackedScene" uid="uid://3db1wmtpt0kv" path="res://prefabs/towers/bomb_tower.tscn" id="5_1wax3"]
+[ext_resource type="PackedScene" uid="uid://7mireugj6uic" path="res://prefabs/towers/ice_tower.tscn" id="5_aki3x"]
+[ext_resource type="Script" uid="uid://ox16huvtxdyk" path="res://scripts/extra functionality/CandleFlickering.cs" id="6_gnu8a"]
+[ext_resource type="PackedScene" uid="uid://03qbylhqa7xq" path="res://prefabs/player/priest.tscn" id="7_1q60o"]
+[ext_resource type="AudioStream" uid="uid://cqftjb1mc061w" path="res://audio/sfx/player sfx/402008__eardeer__gunshot__high_3.wav" id="8_6o5jm"]
+[ext_resource type="Script" uid="uid://04cs0h2vyjj" path="res://scripts/player/ClimbAssist.cs" id="8_t210q"]
+[ext_resource type="Texture2D" uid="uid://dygppyqq4plbs" path="res://Textures/ui/Item holders/8px_1.png" id="9_117xn"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hb5oq"]
+height = 3.41141
+
+[node name="PlayerBody" type="CharacterBody3D"]
+transform = Transform3D(2.04729, 0, 0, 0, 2.04729, 0, 0, 0, 2.04729, 0, 0, 0)
+script = ExtResource("1_v4wgf")
+
+[node name="PlayerCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58401, 0)
+shape = SubResource("CapsuleShape3D_hb5oq")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.78055, 0)
+
+[node name="PlayerLantern" type="OmniLight3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.283082, 0.554656, -1.30647)
+light_color = Color(0.984314, 0.470588, 0.0156863, 1)
+light_energy = 7.385
+light_volumetric_fog_energy = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+script = ExtResource("6_gnu8a")
+MinEnergy = 5.0
+MaxEnergy = 10.0
+
+[node name="PlayerCam" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(0.488451, 0, 0, 0, 0.488451, 0, 0, 0, 0.488451, 0.00414848, 0.153502, -0.211369)
+fov = 80.0
+
+[node name="InteractRaycast" type="RayCast3D" parent="CameraPivot/PlayerCam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00257576, 0)
+visible = false
+target_position = Vector3(0, 0, -10)
+debug_shape_thickness = 5
+script = ExtResource("2_hkwid")
+placementTiltTolerance = 0.1
+TurretPrefabs = Array[PackedScene]([ExtResource("3_5ea1n"), ExtResource("5_1wax3"), ExtResource("5_aki3x")])
+TurretPrices = PackedInt32Array(100, 300, 300)
+ValidPlacementMaterial = ExtResource("4_gnu8a")
+InvalidPlacementMaterial = ExtResource("5_1q60o")
+
+[node name="Priest" parent="CameraPivot/PlayerCam" node_paths=PackedStringArray("reticle") instance=ExtResource("7_1q60o")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.00414848, -2.71787, 0.048343)
+reticle = NodePath("../../../Reticle")
+fireSfx = ExtResource("8_6o5jm")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+visible = false
+radius = 2.0
+height = 2.0
+affect_navigation_mesh = true
+use_3d_avoidance = true
+
+[node name="ClimbAssist" type="Node3D" parent="." node_paths=PackedStringArray("SnapTarget")]
+script = ExtResource("8_t210q")
+AgentHeight = 1.8
+MaxStepHeight = 0.07
+SnapTarget = NodePath("..")
+
+[node name="Reticle" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_117xn")
+stretch_mode = 2
+flip_v = true

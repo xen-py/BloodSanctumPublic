@@ -1,0 +1,22 @@
+# Blender 4.4.3 MTL File: '230.blend'
+# www.blender.org
+
+newmtl BrassPatina
+Ns 188.193344
+Ka 0.798337 0.798337 0.798337
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd ChurchDoorAlbedo.png
+
+newmtl Mahogany_
+Ns 22.773563
+Ka 0.123636 0.123636 0.123636
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd -o 0.96 0.66999996 0.34999996 ChurchDoorAlbedo.png

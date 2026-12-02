@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbvebyxwt70m"]
+
+[ext_resource type="PackedScene" uid="uid://b007506d4st0e" path="res://models/rooms/Church/ChurchDoor/ChurchDoorFinal.gltf" id="1_d5kyv"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d5kyv"]
+points = PackedVector3Array(-2.36711, 1.76171, 1.65717, -1.55296, 5.18151, 1.98316, -1.55296, 5.18151, 1.33157, -1.55296, -0.0298133, 1.98316, -1.55296, -0.0298133, -0.0525135, -2.2512, 4.42021, 0.0430016, -2.2512, 0.214705, 0.0430016, -2.28557, 5.18151, 1.98316, -1.55296, 4.61121, -0.0525135, -2.28557, -0.0298133, 1.98316, -1.47142, 1.92443, 1.65717, -2.36711, 3.06352, 1.82016, -1.47142, 2.08818, 1.90166, -2.2512, 4.49416, 0.116852, -1.55296, 4.85555, 0.43628, -2.36711, 1.51736, 1.82016, -2.36711, 3.06352, 1.73886, -1.55296, 4.69282, 0.0289853, -1.47142, 2.08818, 1.65717, -2.2512, 4.64162, 0.485926, -2.36711, 2.90079, 1.65717, -2.36711, 1.51736, 1.73886)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vs47x"]
+points = PackedVector3Array(1.54154, -0.0298133, -0.0525135, 2.25012, 4.98937, 1.9081, 2.2572, 5.04607, 1.38961, 1.54154, 5.18151, 1.90166, 2.25016, 0.161987, 1.90824, 2.2572, 4.50541, 0.000394537, 1.54154, -0.0298133, 1.90166, 1.54154, 4.61121, -0.0525135, 2.2572, 0.105631, 0.000394537, 2.35565, 1.51736, 1.90166, 2.35565, 2.90079, 1.65717, 1.63954, 0.103252, 1.93118, 1.54154, 5.18151, 1.41287, 2.2572, 4.73705, 0.46378, 1.63965, 5.04758, 1.93084, 1.54154, 4.69282, 0.0289853, 2.35565, 3.06352, 1.73886, 2.35565, 1.68111, 1.65717, 1.54154, 4.85555, 0.43628, 2.2572, 4.58278, 0.0776569)
+
+[node name="ChurchDoorFinal" instance=ExtResource("1_d5kyv")]
+
+[node name="Skeleton3D" parent="DoorRig" index="0"]
+bones/0/rotation = Quaternion(8.19152e-09, 0.707107, 0.707107, 8.19152e-09)
+bones/1/rotation = Quaternion(0.707106, 2.92662e-07, -1.85892e-07, 0.707107)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="DoorRig/Skeleton3D/Door" index="0"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -2.49558, -8.93562e-09, -0.0451262)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorRig/Skeleton3D/Door/StaticBody3D" index="0"]
+shape = SubResource("ConvexPolygonShape3D_d5kyv")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="DoorRig/Skeleton3D/Door/StaticBody3D" index="1"]
+shape = SubResource("ConvexPolygonShape3D_vs47x")

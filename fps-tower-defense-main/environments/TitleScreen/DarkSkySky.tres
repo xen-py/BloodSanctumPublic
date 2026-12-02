@@ -1,0 +1,6 @@
+[gd_resource type="Sky" load_steps=2 format=3 uid="uid://d0m3twxlo30u7"]
+
+[ext_resource type="Material" uid="uid://botw3b0tnerb3" path="res://environments/Dark Sky/DarkSkyPanorama.tres" id="1_frtp0"]
+
+[resource]
+sky_material = ExtResource("1_frtp0")

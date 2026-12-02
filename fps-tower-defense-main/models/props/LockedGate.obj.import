@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d2xt4w5s0lci4"
+path="res://.godot/imported/LockedGate.obj-de21d5c0a0bd360996dbc92212425168.mesh"
+
+[deps]
+
+files=["res://.godot/imported/LockedGate.obj-de21d5c0a0bd360996dbc92212425168.mesh"]
+
+source_file="res://models/props/LockedGate.obj"
+dest_files=["res://.godot/imported/LockedGate.obj-de21d5c0a0bd360996dbc92212425168.mesh", "res://.godot/imported/LockedGate.obj-de21d5c0a0bd360996dbc92212425168.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(2, 2, 2)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

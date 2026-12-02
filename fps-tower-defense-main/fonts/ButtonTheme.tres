@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://b0uo1184w81ih"]
+
+[ext_resource type="FontFile" uid="uid://dtaqvbu8j10ng" path="res://fonts/DoubleHomicide.ttf" id="1_rjb7r"]
+
+[resource]
+default_font = ExtResource("1_rjb7r")
+default_font_size = 47

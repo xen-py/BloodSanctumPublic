@@ -1,0 +1,17 @@
+[gd_resource type="Environment" load_steps=2 format=3 uid="uid://ef5bghj3c7w1"]
+
+[ext_resource type="Sky" uid="uid://ywr05hn0ag0" path="res://environments/Dark Sky/DarkSkySky.tres" id="1_7c57m"]
+
+[resource]
+background_mode = 2
+sky = ExtResource("1_7c57m")
+ambient_light_source = 3
+ambient_light_energy = 9.4
+reflected_light_source = 2
+ssao_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.035
+volumetric_fog_albedo = Color(0.721569, 0.54902, 1, 1)
+volumetric_fog_emission_energy = 0.8
+volumetric_fog_anisotropy = 0.0
+volumetric_fog_sky_affect = 0.7

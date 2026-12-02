@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://doebalmiwh8h7"
+path="res://.godot/imported/dorm-door-opening-6038.mp3-f6f240b3516e44b7dd5d58d0fa504060.mp3str"
+
+[deps]
+
+source_file="res://audio/sfx/Game u.i/door/dorm-door-opening-6038.mp3"
+dest_files=["res://.godot/imported/dorm-door-opening-6038.mp3-f6f240b3516e44b7dd5d58d0fa504060.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

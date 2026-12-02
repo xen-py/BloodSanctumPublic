@@ -1,0 +1,7 @@
+[gd_resource type="PanoramaSkyMaterial" load_steps=2 format=3 uid="uid://dsvptdojigns6"]
+
+[ext_resource type="Texture2D" uid="uid://dmtfjysxe784i" path="res://environments/Dark Sky/DarkSkyPic.png" id="1_y6xlb"]
+
+[resource]
+panorama = ExtResource("1_y6xlb")
+filter = false

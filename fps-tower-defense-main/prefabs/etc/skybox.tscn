@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://w6w2qkdnvmno"]
+
+[ext_resource type="ArrayMesh" uid="uid://tswnxgqqa5er" path="res://models/rooms/Skybox.obj" id="1_klxgp"]
+
+[node name="Skybox" type="MeshInstance3D"]
+layers = 524288
+cast_shadow = 0
+mesh = ExtResource("1_klxgp")

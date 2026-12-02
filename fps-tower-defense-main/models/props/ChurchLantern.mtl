@@ -1,0 +1,33 @@
+# Blender 4.4.3 MTL File: '230.blend'
+# www.blender.org
+
+newmtl Candle
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd C:/Users/austi/Desktop/Assets/230/candle-low/textures/Candle_Base_Color.png
+map_Bump -bm 1.000000 C:/Users/austi/Desktop/Assets/230/candle-low/textures/Candle_Normal_OpenGL.png
+
+newmtl FIRE
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800086 0.184796 0.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.600000 0.186710 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl Metal
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.000000 0.000000 0.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2

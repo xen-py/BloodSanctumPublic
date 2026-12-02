@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://drgtbtb671q8f"
+path="res://.godot/imported/Snowflake.obj-077eb0c29bd19c7f3083d1bef0c957ed.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Snowflake.obj-077eb0c29bd19c7f3083d1bef0c957ed.mesh"]
+
+source_file="res://models/towers/Snowflake.obj"
+dest_files=["res://.godot/imported/Snowflake.obj-077eb0c29bd19c7f3083d1bef0c957ed.mesh", "res://.godot/imported/Snowflake.obj-077eb0c29bd19c7f3083d1bef0c957ed.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

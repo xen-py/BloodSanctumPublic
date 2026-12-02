@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dtpanuhhwvxp6"
+path="res://.godot/imported/footstep-grass-leaf-38778.mp3-b5f845e23fd585e67a1c06c09db97471.mp3str"
+
+[deps]
+
+source_file="res://audio/sfx/Game u.i/Footsteps/Grass/footstep-grass-leaf-38778.mp3"
+dest_files=["res://.godot/imported/footstep-grass-leaf-38778.mp3-b5f845e23fd585e67a1c06c09db97471.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

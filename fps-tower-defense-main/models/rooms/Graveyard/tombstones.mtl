@@ -1,0 +1,14 @@
+# Blender 4.4.3 MTL File: '230.blend'
+# www.blender.org
+
+newmtl DefaultMaterial
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd C:/Users/austi/Downloads/tombstone-set--2/source/TS2/TombstoneSet2_DefaultMaterial_BaseColor.<UDIM>.png
+map_Ns C:/Users/austi/Downloads/tombstone-set--2/source/TS2/TombstoneSet2_DefaultMaterial_Roughness.<UDIM>.png
+map_refl C:/Users/austi/Downloads/tombstone-set--2/source/TS2/TombstoneSet2_DefaultMaterial_Metallic.<UDIM>.png
+map_Bump -bm 1.000000 C:/Users/austi/Downloads/tombstone-set--2/source/TS2/TombstoneSet2_DefaultMaterial_Normal.<UDIM>.png

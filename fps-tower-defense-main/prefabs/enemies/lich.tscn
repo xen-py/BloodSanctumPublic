@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://51i3d0051nmp"]
+
+[ext_resource type="Script" uid="uid://dxslyvcswmvv3" path="res://scripts/enemies/Enemy.cs" id="1_ryrbr"]
+[ext_resource type="AudioStream" uid="uid://cpapkyiiups2o" path="res://audio/sfx/enemies/dark_knight/on_death/male_death_dramatic.wav" id="2_jryt7"]
+[ext_resource type="AudioStream" uid="uid://dekopm8k5ptt4" path="res://audio/sfx/enemies/dark_knight/on_death/male_death_old.wav" id="3_hnrw7"]
+[ext_resource type="FontFile" uid="uid://dtaqvbu8j10ng" path="res://fonts/DoubleHomicide.ttf" id="3_jryt7"]
+[ext_resource type="AudioStream" uid="uid://bwitud3nvdotk" path="res://audio/sfx/player sfx/soul collection currency/soul-steal-02-43483.mp3" id="4_dgsba"]
+[ext_resource type="Script" uid="uid://04cs0h2vyjj" path="res://scripts/player/ClimbAssist.cs" id="4_hnrw7"]
+[ext_resource type="PackedScene" uid="uid://dfrwfov81v5vp" path="res://models/Enemies/xenpy_LichStandIn/stand_in_lich.tscn" id="6_tqtwy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lrwn2"]
+height = 2.7
+
+[node name="Enemy" type="CharacterBody3D" node_paths=PackedStringArray("AnimationPlayer", "zombieMesh") groups=["Enemies"]]
+motion_mode = 1
+script = ExtResource("1_ryrbr")
+maxHealth = 1000
+currentSpeed = 0.5
+killValue = 200
+damage = 5
+DeathSFX = Array[AudioStream]([ExtResource("2_jryt7"), ExtResource("3_hnrw7"), ExtResource("4_dgsba")])
+AnimationPlayer = NodePath("StandInLich/AnimationPlayer")
+WalkAnimation = "FloatingIdle"
+AttackAnimation = "ZombieAttack"
+DieAnimation = "ZombieDeath"
+zombieMesh = NodePath("StandInLich/LichRig/Skeleton3D/Lich")
+
+[node name="FloatingOffset" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.035, 0)
+shape = SubResource("CapsuleShape3D_lrwn2")
+
+[node name="ProjectileTarget" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 2.2, -0.009)
+
+[node name="HealthDisplay" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+billboard = 2
+text = "Health = 100"
+font = ExtResource("3_jryt7")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+height = 2.0
+debug_enabled = true
+debug_path_custom_color = Color(1, 0, 0, 1)
+debug_path_custom_point_size = 25.15
+
+[node name="ClimbAssist" type="Node3D" parent="." node_paths=PackedStringArray("SnapTarget")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+script = ExtResource("4_hnrw7")
+AutomaticAssist = false
+MaxStepHeight = 0.9
+SnapTarget = NodePath("..")
+
+[node name="SlowTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="StandInLich" parent="." instance=ExtResource("6_tqtwy")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.7, 0)
+
+[editable path="StandInLich"]

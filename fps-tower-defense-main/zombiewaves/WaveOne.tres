@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" load_steps=2 format=3 uid="uid://buut0f14by1bj"]
+
+[ext_resource type="Script" uid="uid://cdoj52nq4yl6u" path="res://scripts/resources/EnemySpawnData.cs" id="1_xpeng"]
+
+[resource]
+script = ExtResource("1_xpeng")
+SpawnList = Dictionary[int, String]({
+1: "zombie",
+2: "zombie",
+5: "zombie",
+9: "zombie",
+10: "zombie",
+11: "zombie",
+12: "zombie",
+13: "zombie",
+14: "zombie",
+15: "zombie"
+})
+metadata/_custom_type_script = "uid://cdoj52nq4yl6u"

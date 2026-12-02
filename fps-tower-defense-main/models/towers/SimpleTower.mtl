@@ -1,0 +1,22 @@
+# Blender 4.4.3 MTL File: '230.blend'
+# www.blender.org
+
+newmtl Marble
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd C:/Users/austi/Desktop/Assets/230/marble.jpg
+
+newmtl Water
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.066968 0.109735 0.800275
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2

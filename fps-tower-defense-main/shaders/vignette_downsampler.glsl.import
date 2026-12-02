@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cblh6w62mjtco"
+path="res://.godot/imported/vignette_downsampler.glsl-67d26f89abdf1dce20ad1849c6d0b375.res"
+
+[deps]
+
+source_file="res://shaders/vignette_downsampler.glsl"
+dest_files=["res://.godot/imported/vignette_downsampler.glsl-67d26f89abdf1dce20ad1849c6d0b375.res"]
+
+[params]
+

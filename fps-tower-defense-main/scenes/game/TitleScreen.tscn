@@ -1,0 +1,324 @@
+[gd_scene load_steps=23 format=3 uid="uid://b1lchmv0mhau4"]
+
+[ext_resource type="Script" uid="uid://p0mtx2ldl4mb" path="res://scripts/UI/TitleScreenMenu.cs" id="1_4n4r0"]
+[ext_resource type="Texture2D" uid="uid://cq4m32iu6fexe" path="res://Textures/ui/Scalable screen/Scalable_1.png" id="1_ds002"]
+[ext_resource type="ArrayMesh" uid="uid://52wcwltmadd6" path="res://models/rooms/ChurchCourtyard/Courtyard.obj" id="3_hyos2"]
+[ext_resource type="Theme" uid="uid://b0uo1184w81ih" path="res://fonts/ButtonTheme.tres" id="3_njjh4"]
+[ext_resource type="Texture2D" uid="uid://dsjvx8oyenils" path="res://models/rooms/ChurchCourtyard/CourtyardAlbedo.png" id="4_eqvwk"]
+[ext_resource type="Texture2D" uid="uid://cebikyfwma0sd" path="res://models/rooms/ChurchCourtyard/CourtyardNormal.png" id="5_d42l3"]
+[ext_resource type="ArrayMesh" uid="uid://b02vif4jun8vd" path="res://models/rooms/ChurchCourtyard/CourtyardTree.obj" id="6_ds002"]
+[ext_resource type="Texture2D" uid="uid://bcuams6uah207" path="res://models/rooms/ChurchCourtyard/TreeCol.png" id="7_4n4r0"]
+[ext_resource type="ArrayMesh" uid="uid://1rgg863cvsev" path="res://models/rooms/Church/Church.obj" id="8_njjh4"]
+[ext_resource type="PackedScene" uid="uid://c7bbd1q1nj78a" path="res://models/rooms/Church/ChurchBell.glb" id="9_4fkxx"]
+[ext_resource type="PackedScene" uid="uid://btvw0p2hhenok" path="res://prefabs/model/church_lantern.tscn" id="10_ds002"]
+[ext_resource type="PackedScene" uid="uid://w6w2qkdnvmno" path="res://prefabs/etc/skybox.tscn" id="10_xqaji"]
+[ext_resource type="PackedScene" uid="uid://dlbto77w52xdh" path="res://prefabs/model/church_lanternDoor.tscn" id="11_4n4r0"]
+[ext_resource type="PackedScene" uid="uid://cac2204qpr8j3" path="res://environments/MainEnvironment.tscn" id="11_b01xh"]
+[ext_resource type="PackedScene" uid="uid://bbvebyxwt70m" path="res://models/rooms/Church/ChurchDoor/church_door_final.tscn" id="12_njjh4"]
+
+[sub_resource type="SystemFont" id="SystemFont_lukyq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4n4r0"]
+font = SubResource("SystemFont_lukyq")
+font_size = 48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4b2k5"]
+albedo_texture = ExtResource("4_eqvwk")
+normal_enabled = true
+normal_texture = ExtResource("5_d42l3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cpemq"]
+albedo_texture = ExtResource("4_eqvwk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8xr63"]
+albedo_texture = ExtResource("4_eqvwk")
+normal_enabled = true
+normal_texture = ExtResource("5_d42l3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8p8ua"]
+transparency = 2
+alpha_scissor_threshold = 0.416
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("7_4n4r0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4n4r0"]
+transparency = 2
+alpha_scissor_threshold = 0.416
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("7_4n4r0")
+
+[node name="TitleScreen" type="Node3D"]
+
+[node name="TitleScreenMenu" type="Control" parent="." node_paths=PackedStringArray("startBtn", "endBtn")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4n4r0")
+startBtn = NodePath("StartBG/StartNineSlice/StartButton")
+endBtn = NodePath("QuitBG/QuitNineSlice/QuitButton")
+
+[node name="TitleBG" type="ColorRect" parent="TitleScreenMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.129
+anchor_top = 0.185
+anchor_right = 0.444
+anchor_bottom = 0.285
+offset_left = 0.391998
+offset_top = 0.119995
+offset_right = 0.511963
+offset_bottom = 0.319977
+grow_horizontal = 2
+color = Color(0, 0, 0, 0.501961)
+
+[node name="TitlePanel" type="NinePatchRect" parent="TitleScreenMenu/TitleBG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ds002")
+region_rect = Rect2(0, 0, 80, 64)
+patch_margin_left = 23
+patch_margin_top = 23
+patch_margin_right = 23
+patch_margin_bottom = 23
+
+[node name="TitleLabel" type="Label" parent="TitleScreenMenu/TitleBG/TitlePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "BLOOD SANCTUM"
+label_settings = SubResource("LabelSettings_4n4r0")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="StartBG" type="ColorRect" parent="TitleScreenMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.145
+anchor_top = 0.386
+anchor_right = 0.39
+anchor_bottom = 0.462
+offset_left = 0.231995
+offset_top = 0.296021
+offset_right = -0.00805664
+offset_bottom = -0.384033
+grow_horizontal = 2
+color = Color(0, 0, 0, 0.501961)
+
+[node name="StartNineSlice" type="NinePatchRect" parent="TitleScreenMenu/StartBG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ds002")
+region_rect = Rect2(0, 0, 80, 64)
+patch_margin_left = 23
+patch_margin_top = 23
+patch_margin_right = 23
+patch_margin_bottom = 23
+
+[node name="StartButton" type="Button" parent="TitleScreenMenu/StartBG/StartNineSlice"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.004
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.128
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_njjh4")
+text = "BEGIN"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="QuitBG" type="ColorRect" parent="TitleScreenMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.145
+anchor_top = 0.543
+anchor_right = 0.39
+anchor_bottom = 0.618
+offset_left = 0.231995
+offset_top = -0.264038
+offset_right = -0.00805664
+offset_bottom = 0.135925
+grow_horizontal = 2
+color = Color(0, 0, 0, 0.501961)
+
+[node name="QuitNineSlice" type="NinePatchRect" parent="TitleScreenMenu/QuitBG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ds002")
+region_rect = Rect2(0, 0, 80, 64)
+patch_margin_left = 23
+patch_margin_top = 23
+patch_margin_right = 23
+patch_margin_bottom = 23
+
+[node name="QuitButton" type="Button" parent="TitleScreenMenu/QuitBG/QuitNineSlice"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.004
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.128
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_njjh4")
+text = "QUIT"
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Courtyard" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.00523593, 0, 0.999986, 0, 1.68691, 0, -0.999986, 0, -0.00523593, -14.3897, 0, 0)
+mesh = ExtResource("3_hyos2")
+surface_material_override/0 = SubResource("StandardMaterial3D_4b2k5")
+surface_material_override/1 = SubResource("StandardMaterial3D_cpemq")
+surface_material_override/2 = SubResource("StandardMaterial3D_8xr63")
+
+[node name="CourtyardTree3" type="MeshInstance3D" parent="Courtyard"]
+transform = Transform3D(-0.733861, 0, 0.679301, 0, 0.5928, 0, -0.679301, 0, -0.733861, -35.7384, -0.384371, 21.9187)
+mesh = ExtResource("6_ds002")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_8p8ua")
+
+[node name="CourtyardTree6" type="MeshInstance3D" parent="Courtyard"]
+transform = Transform3D(-0.791106, 0, -0.611679, 0, 0.5928, 0, 0.611679, 0, -0.791106, -21.9266, -0.384372, 11.9177)
+mesh = ExtResource("6_ds002")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_8p8ua")
+
+[node name="CourtyardTree4" type="MeshInstance3D" parent="Courtyard"]
+transform = Transform3D(-0.733861, 0, 0.679301, 0, 0.5928, 0, -0.679301, 0, -0.733861, -20.2433, -0.384374, -13.576)
+mesh = ExtResource("6_ds002")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_8p8ua")
+
+[node name="CourtyardTree5" type="MeshInstance3D" parent="Courtyard"]
+transform = Transform3D(-0.961545, 0, -0.274647, 0, 0.5928, 0, 0.274647, 0, -0.961545, -41.6149, -0.384374, -15.3927)
+mesh = ExtResource("6_ds002")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_8p8ua")
+
+[node name="CourtyardTree7" type="MeshInstance3D" parent="Courtyard"]
+transform = Transform3D(-0.576088, -0.0809891, -0.813366, -0.125408, 0.578541, 0.0312164, 0.789537, 0.202405, -0.579364, 31.0412, -0.0598764, -11.0296)
+mesh = ExtResource("6_ds002")
+skeleton = NodePath("../../TitleCamera")
+surface_material_override/0 = SubResource("StandardMaterial3D_4n4r0")
+
+[node name="CourtyardTree8" type="MeshInstance3D" parent="Courtyard"]
+transform = Transform3D(0.286082, -0.0809891, -0.954776, -0.101823, 0.578541, -0.0795843, 0.942684, 0.202405, 0.26529, 23.3303, -1.06699, -31.4584)
+mesh = ExtResource("6_ds002")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_4n4r0")
+
+[node name="CourtyardTree9" type="MeshInstance3D" parent="Courtyard"]
+transform = Transform3D(-0.576088, -0.0809891, -0.813366, -0.125408, 0.578541, 0.0312164, 0.789537, 0.202405, -0.579364, 20.6346, -0.0598765, 0.656141)
+mesh = ExtResource("6_ds002")
+skeleton = NodePath("../../TitleCamera")
+surface_material_override/0 = SubResource("StandardMaterial3D_4n4r0")
+
+[node name="TitleCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.366631, 0.202826, 0.907988, 9.52939e-09, 0.975947, -0.218007, -0.930366, 0.0799281, 0.357813, 10.2729, 3.59937, 15.3748)
+fov = 90.0
+far = 1e+06
+
+[node name="Church" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -13.4138, -0.0256948, -0.021245)
+cast_shadow = 2
+gi_lightmap_texel_scale = 4.0
+mesh = ExtResource("8_njjh4")
+
+[node name="ChurchBell" parent="Church" instance=ExtResource("9_4fkxx")]
+transform = Transform3D(-5.07606e-08, 0, 1.44807, 0, 1.05165, 0, -1.16127, 0, -6.32974e-08, -0.0109408, 22.7042, 2.6105)
+
+[node name="ChurchLantern" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.57125, 8.98884, -1.3729)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern6" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.57126, 8.98884, 3.4014)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern2" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.57125, 8.98884, -10.7116)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern3" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.57125, 8.98884, -15.6351)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern4" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.57125, 8.98884, -24.9739)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern5" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.57125, 8.98884, -29.5895)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern7" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 8.297, 8.98884, -24.8236)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern8" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 8.297, 8.98884, -29.8901)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern9" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 8.29698, 8.98884, -15.4848)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern10" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 8.29698, 8.98884, -10.5613)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern11" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 8.29698, 8.98884, -1.2226)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLantern12" parent="Church" instance=ExtResource("10_ds002")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 8.29698, 8.98884, 3.3931)
+skeleton = NodePath("../../..")
+
+[node name="ChurchLanternDoor" parent="Church" instance=ExtResource("11_4n4r0")]
+transform = Transform3D(-8.74228e-08, 0, -1, 0, 1, 0, 1, 0, -8.74228e-08, 2.45803, 6.46884, 8.36287)
+
+[node name="ChurchLanternDoor2" parent="Church" instance=ExtResource("11_4n4r0")]
+transform = Transform3D(-8.74228e-08, 0, -1, 0, 1, 0, 1, 0, -8.74228e-08, -2.45422, 6.46884, 8.36287)
+
+[node name="ChurchDoorFinal" parent="Church" instance=ExtResource("12_njjh4")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.0211366, 2.48847, 5.60128)
+
+[node name="Skybox" parent="." instance=ExtResource("10_xqaji")]
+transform = Transform3D(244.367, 0, 0, 0, 244.367, 0, 0, 0, 244.367, 0.0312347, -3.4713, -0.139694)
+skeleton = NodePath("")
+
+[node name="MoonLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.161432, 0.907888, 0.386884, -0.409246, -0.295145, 0.86337, 0.89803, -0.297706, 0.323904, 19.8143, 26.8805, -19.6154)
+light_color = Color(0.842097, 0.957559, 0.999734, 1)
+light_energy = 0.122
+light_indirect_energy = 0.951
+shadow_enabled = true
+sky_mode = 1
+
+[node name="MainEnvironment" parent="." instance=ExtResource("11_b01xh")]

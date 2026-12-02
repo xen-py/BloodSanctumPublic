@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3 uid="uid://dugygs2r5ucpr"]
+
+[ext_resource type="Script" uid="uid://dxslyvcswmvv3" path="res://scripts/enemies/Enemy.cs" id="1_fhteu"]
+[ext_resource type="AudioStream" uid="uid://dwneoh72s7ah1" path="res://audio/sfx/enemies/demon/Dying/zapsplat_horror_zombie_monster_or_creature_dying_breath_002_59565.mp3" id="2_0ud3k"]
+[ext_resource type="FontFile" uid="uid://dtaqvbu8j10ng" path="res://fonts/DoubleHomicide.ttf" id="4_qw6gm"]
+[ext_resource type="PackedScene" uid="uid://baru0wbjmdbb8" path="res://models/Enemies/xenpy_demon/demon.tscn" id="6_fhteu"]
+[ext_resource type="Script" uid="uid://04cs0h2vyjj" path="res://scripts/player/ClimbAssist.cs" id="6_hwqqs"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0ud3k"]
+radius = 0.65
+height = 2.5
+
+[node name="Enemy2" type="CharacterBody3D" node_paths=PackedStringArray("AnimationPlayer", "zombieMesh") groups=["Enemies"]]
+script = ExtResource("1_fhteu")
+maxHealth = 1000
+currentSpeed = 1.0
+killValue = 50
+damage = 20
+DeathSFX = Array[AudioStream]([ExtResource("2_0ud3k")])
+AnimationPlayer = NodePath("Demon/AnimationPlayer")
+WalkAnimation = "DemonWalk"
+AttackAnimation = "DemonAttack"
+DieAnimation = "DemonDeath"
+zombieMesh = NodePath("Demon/DemonRig/Skeleton3D/demonFinal")
+
+[node name="ProjectileTarget" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 2.12635, -0.009)
+
+[node name="HealthDisplay" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+billboard = 2
+text = "Health = 100"
+font = ExtResource("4_qw6gm")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+height = 2.5
+radius = 0.8
+
+[node name="ClimbAssist" type="Node3D" parent="." node_paths=PackedStringArray("SnapTarget")]
+script = ExtResource("6_hwqqs")
+AutomaticAssist = false
+AgentRadius = 0.8
+AgentHeight = 2.5
+MaxStepHeight = 1.2
+SnapTarget = NodePath("..")
+metadata/_custom_type_script = "uid://04cs0h2vyjj"
+
+[node name="Demon" parent="." instance=ExtResource("6_fhteu")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="SlowTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CapsuleShape3D_0ud3k")
+
+[editable path="Demon"]

@@ -1,0 +1,1206 @@
+[gd_scene load_steps=37 format=3 uid="uid://82jolrisudno"]
+
+[ext_resource type="PackedScene" uid="uid://b12vjrqgyua4t" path="res://prefabs/player/player_body.tscn" id="1_kuhf4"]
+[ext_resource type="Script" uid="uid://swuyrcew7krv" path="res://scripts/UI/UIManager.cs" id="2_pxo5q"]
+[ext_resource type="Material" uid="uid://begl6d1j5nae1" path="res://materials/ValidPlacementMat.tres" id="3_362tc"]
+[ext_resource type="Texture2D" uid="uid://bd52tsmfcwpcl" path="res://Textures/ui/Item holders/itemBox.png" id="4_syk3n"]
+[ext_resource type="Texture2D" uid="uid://bpjf55e1kkx4e" path="res://Textures/ui/towerSelectionIcons/crossbow.png" id="5_362tc"]
+[ext_resource type="PackedScene" uid="uid://cac2204qpr8j3" path="res://environments/MainEnvironment.tscn" id="5_syvb6"]
+[ext_resource type="Script" uid="uid://cvbbqr7i1ugu" path="res://scripts/debug/DebugSettingsHandling.cs" id="6_h3ppe"]
+[ext_resource type="Texture2D" uid="uid://dcwjhf0osjl2g" path="res://Textures/ui/Sliders/Arrow_4.png" id="6_hhfts"]
+[ext_resource type="Texture2D" uid="uid://d077x0ieeitpo" path="res://Textures/ui/towerSelectionIcons/bomb.png" id="7_yvnbg"]
+[ext_resource type="Texture2D" uid="uid://dylu261ti2dp6" path="res://Textures/ui/towerSelectionIcons/ice.png" id="8_4p65e"]
+[ext_resource type="Texture2D" uid="uid://c3g8bf3y50sqd" path="res://Textures/ui/Scalable screen/Scalable_5.png" id="9_hhfts"]
+[ext_resource type="Texture2D" uid="uid://cx4olwaj0q8uc" path="res://Textures/ui/Boss-bars/Bossbar_1.png" id="10_4p65e"]
+[ext_resource type="LabelSettings" uid="uid://bh5lq7xmij3f2" path="res://fonts/mainLabelSettings.tres" id="10_ishu4"]
+[ext_resource type="Texture2D" uid="uid://ojfrd4fi0b11" path="res://Textures/ui/Boss-bars/Filler1.png" id="11_ishu4"]
+[ext_resource type="LabelSettings" uid="uid://cmmbye06k06hx" path="res://TitleLabelSettings.tres" id="13_yvnbg"]
+[ext_resource type="Script" uid="uid://2tk8qosfkywe" path="res://scripts/game management/GameManager.cs" id="14_drhew"]
+[ext_resource type="PackedScene" uid="uid://dvihmxpgg74sl" path="res://prefabs/rooms/church_courtyard.tscn" id="14_pxo5q"]
+[ext_resource type="LabelSettings" uid="uid://bnaegkf7qbi23" path="res://GameOverLabelSettings.tres" id="14_yvnbg"]
+[ext_resource type="ArrayMesh" uid="uid://burstgcglag8c" path="res://models/towers/AtlasTower.obj" id="20_8kk8j"]
+[ext_resource type="Texture2D" uid="uid://c8dmfq5oanyge" path="res://models/towers/AtlasTowerColor.png" id="21_362tc"]
+[ext_resource type="PackedScene" uid="uid://bgv2i70s0hdoy" path="res://models/props/sebastianSosnowski_AngelMarble/angel_old_marble_version.glb" id="21_cnhra"]
+[ext_resource type="PackedScene" uid="uid://w6w2qkdnvmno" path="res://prefabs/etc/skybox.tscn" id="21_syk3n"]
+[ext_resource type="PackedScene" uid="uid://c0j7h1kbm2bhb" path="res://prefabs/rooms/hillside_graveyard.tscn" id="27_dll0j"]
+[ext_resource type="Texture2D" uid="uid://buyv2jjfdtoux" path="res://Textures/decals/BloodSplat.png" id="27_ishu4"]
+[ext_resource type="PackedScene" uid="uid://2n4l1q6s5h4b" path="res://prefabs/props/locked_gate.tscn" id="28_cnhra"]
+[ext_resource type="PackedScene" uid="uid://8gt5rqhpsgb1" path="res://models/rooms/Catacombs/catacombs.tscn" id="29_dll0j"]
+[ext_resource type="PackedScene" uid="uid://bn0mwr4ahwmbg" path="res://prefabs/rooms/garden_courtyard.tscn" id="29_s8x5t"]
+
+[sub_resource type="Theme" id="Theme_hhfts"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4p65e"]
+font_size = 32
+
+[sub_resource type="SystemFont" id="SystemFont_cnhra"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ix3uf"]
+font = SubResource("SystemFont_cnhra")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_ishu4"]
+font_size = 61
+
+[sub_resource type="LabelSettings" id="LabelSettings_cnhra"]
+font_size = 46
+
+[sub_resource type="BoxMesh" id="BoxMesh_8kk8j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_syk3n"]
+albedo_texture = ExtResource("21_362tc")
+metallic = 0.36
+roughness = 0.57
+roughness_texture = ExtResource("21_362tc")
+roughness_texture_channel = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_362tc"]
+albedo_color = Color(0, 0, 1, 1)
+emission_enabled = true
+emission = Color(0.385558, 0.577629, 1, 1)
+emission_energy_multiplier = 0.28
+
+[node name="MainGameScene" type="Node3D"]
+
+[node name="PlayerBody" parent="." instance=ExtResource("1_kuhf4")]
+transform = Transform3D(0.791659, 0, 0, 0, 0.791659, 0, 0, 0, 0.791659, 18.9739, 2.82152, 18.7226)
+MouseSensitivity = 0.7
+
+[node name="PlayerCam" parent="PlayerBody/CameraPivot" index="1"]
+far = 100000.0
+
+[node name="UI" type="Control" parent="." node_paths=PackedStringArray("hotBar", "arrow1", "arrow2", "arrow3", "relicHealthBar", "turretPlacementEnabledLabel", "divinityCount")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2_pxo5q")
+hotBar = NodePath("InGameUI/Hotbar")
+arrow1 = NodePath("InGameUI/Hotbar/Item1/ItemSelector1")
+arrow2 = NodePath("InGameUI/Hotbar/Item2/ItemSelector2")
+arrow3 = NodePath("InGameUI/Hotbar/Item3/ItemSelector3")
+relicHealthBar = NodePath("InGameUI/HUD/RelicHealthDisplay/RelicHealthBar")
+turretPlacementEnabledLabel = NodePath("InGameUI/HUD/PlacementModeEnabled")
+divinityCount = NodePath("InGameUI/HUD/DivinityCountPanel/DivinityCountLabel")
+
+[node name="SettingsMenu" type="Control" parent="UI"]
+process_mode = 2
+visible = false
+top_level = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Settings" type="Panel" parent="UI/SettingsMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/SettingsMenu/Settings"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "NORMAL SETTINGS WILL GO HERE!!!!!!!!!!!!!
+
+PRESS F2 IN THIS MENU TO TOGGLE DEBUG SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitButton" type="Button" parent="UI/SettingsMenu/Settings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.382
+anchor_top = 0.83
+anchor_right = 0.609
+anchor_bottom = 0.878
+offset_left = -0.0320129
+offset_top = 0.159973
+offset_right = 0.215973
+offset_bottom = 0.0559692
+text = "QUIT THE GAME"
+
+[node name="DebugSettings" type="Panel" parent="UI/SettingsMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("6_h3ppe")
+
+[node name="Header" type="Label" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.062
+offset_bottom = -0.176003
+grow_horizontal = 2
+grow_vertical = 2
+text = "DEBUG SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Header2" type="Label" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.085
+anchor_right = 1.0
+anchor_bottom = 0.147
+offset_top = -0.0800018
+offset_bottom = -0.255997
+grow_horizontal = 2
+grow_vertical = 2
+text = "Different variables to tweak as we need:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CurrentDivinityLabel" type="Label" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.174
+anchor_right = 0.283
+anchor_bottom = 0.236
+offset_left = 0.0480003
+offset_top = 0.247993
+offset_right = -0.00801086
+offset_bottom = 0.071991
+grow_horizontal = 2
+grow_vertical = 2
+text = "Current Divinity:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExtraEnemySpeedLabel" type="Label" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.047
+anchor_top = 0.252
+anchor_right = 0.278
+anchor_bottom = 0.313
+offset_left = -0.0720005
+offset_top = -0.296005
+offset_right = -0.128021
+offset_bottom = 0.17598
+grow_horizontal = 2
+grow_vertical = 2
+text = "Extra enemy speed:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExtraTurretSpeedLabel" type="Label" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.045
+anchor_top = 0.329
+anchor_right = 0.276
+anchor_bottom = 0.39
+offset_left = 0.079998
+offset_top = -0.192017
+offset_right = 0.0239868
+offset_bottom = 0.279984
+grow_horizontal = 2
+grow_vertical = 2
+text = "Extra Turret speed:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RelicHealthLabel" type="Label" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.514
+anchor_top = 0.17
+anchor_right = 0.745
+anchor_bottom = 0.231
+offset_left = -0.0639954
+offset_top = -0.160004
+offset_right = -0.120026
+offset_bottom = 0.311996
+grow_horizontal = 2
+grow_vertical = 2
+text = "Relic Health:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExtraEnemyPointsLabel" type="Label" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.517
+anchor_top = 0.248
+anchor_right = 0.748
+anchor_bottom = 0.31
+offset_left = 0.207977
+offset_top = 0.29599
+offset_right = 0.151978
+offset_bottom = 0.119995
+grow_horizontal = 2
+grow_vertical = 2
+text = "Extra Enemy Points:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExtraTurretDamageLabel" type="Label" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.519
+anchor_top = 0.33
+anchor_right = 0.75
+anchor_bottom = 0.392
+offset_left = 0.0559692
+offset_top = 0.159988
+offset_right = -3.05176e-05
+offset_bottom = -0.0160065
+grow_horizontal = 2
+grow_vertical = 2
+text = "Extra Turret Damage:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CurrentDivinityInput" type="SpinBox" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.321
+anchor_top = 0.181
+anchor_right = 0.471
+anchor_bottom = 0.228
+offset_left = 0.103989
+offset_top = -0.28801
+offset_right = 0.266968
+offset_bottom = 0.255997
+tooltip_text = "Add to the current divinity points. Resetting this will return divinity to the starting value."
+max_value = 1e+10
+rounded = true
+
+[node name="RelicHealth" type="SpinBox" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.814
+anchor_top = 0.181
+anchor_right = 0.965
+anchor_bottom = 0.228
+offset_left = 0.135986
+offset_top = -0.28801
+offset_right = -0.277039
+offset_bottom = 0.255997
+tooltip_text = "Directly set the current relic health. Resetting will return health to the default value."
+min_value = 100.0
+max_value = 999.0
+value = 100.0
+rounded = true
+
+[node name="ExtraEnemySpeed" type="SpinBox" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.321
+anchor_top = 0.259
+anchor_right = 0.471
+anchor_bottom = 0.307
+offset_left = 0.103989
+offset_top = 0.167999
+offset_right = 0.266968
+offset_bottom = 0.0639954
+tooltip_text = "Extra enemy speed. This is added on top of the current speed of every enemy."
+max_value = 1e+10
+rounded = true
+
+[node name="ExtraEnemyPoints" type="SpinBox" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.814
+anchor_top = 0.259
+anchor_right = 0.965
+anchor_bottom = 0.307
+offset_left = 0.135986
+offset_top = 0.167999
+offset_right = -0.277039
+offset_bottom = 0.0639954
+tooltip_text = "Extra enemy points. These are added on top of the current enemy points of all enemies."
+max_value = 1e+10
+rounded = true
+
+[node name="ExtraTurretSpeed" type="SpinBox" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.321
+anchor_top = 0.338
+anchor_right = 0.471
+anchor_bottom = 0.386
+offset_left = 0.103989
+offset_top = -0.0240173
+offset_right = 0.266968
+offset_bottom = -0.128006
+tooltip_text = "Extra turret speed (firing rate increase). Added on top of the speed of all turrets."
+max_value = 1e+10
+rounded = true
+
+[node name="ExtraTurretDamage" type="SpinBox" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.814
+anchor_top = 0.338
+anchor_right = 0.965
+anchor_bottom = 0.386
+offset_left = 0.135986
+offset_top = -0.0240173
+offset_right = -0.277039
+offset_bottom = -0.128006
+tooltip_text = "Extra turret damage. Added on top of the curent damage of all turrets."
+max_value = 1e+10
+rounded = true
+
+[node name="ApplyDebugSettingsButton" type="Button" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.035
+anchor_top = 0.532
+anchor_right = 0.964
+anchor_bottom = 0.58
+offset_left = -0.16
+offset_top = 0.264008
+offset_right = -0.264038
+offset_bottom = 0.159973
+theme = SubResource("Theme_hhfts")
+text = "Apply Debug Settings"
+
+[node name="ResetDebugSettingsButton" type="Button" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.035
+anchor_top = 0.602
+anchor_right = 0.964
+anchor_bottom = 0.65
+offset_left = -0.16
+offset_top = -0.0960388
+offset_right = -0.264038
+offset_bottom = -0.200012
+theme = SubResource("Theme_hhfts")
+text = "Reset Debug Settings"
+
+[node name="FogToggle" type="CheckButton" parent="UI/SettingsMenu/DebugSettings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.403
+anchor_top = 0.451
+anchor_right = 0.609
+anchor_bottom = 0.488
+offset_left = -0.128021
+offset_top = -0.248016
+offset_right = 0.215973
+offset_bottom = -0.22403
+text = "Toggle Fog: "
+
+[node name="InGameUI" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Hotbar" type="Control" parent="UI/InGameUI"]
+layout_mode = 1
+anchor_left = 0.4
+anchor_top = 0.877
+anchor_right = 0.6
+anchor_bottom = 0.977
+offset_top = -0.0960083
+offset_bottom = -0.0960083
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+
+[node name="Item1" type="TextureRect" parent="UI/InGameUI/Hotbar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.273
+anchor_bottom = 0.972
+offset_right = 0.1008
+offset_bottom = 0.0144005
+grow_vertical = 2
+texture = ExtResource("4_syk3n")
+
+[node name="Item1Img" type="TextureRect" parent="UI/InGameUI/Hotbar/Item1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.5
+offset_top = -27.5
+offset_right = 27.5
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_362tc")
+
+[node name="ItemSelector1" type="TextureRect" parent="UI/InGameUI/Hotbar/Item1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -9.5
+offset_top = -16.0
+offset_right = 10.5
+grow_horizontal = 2
+texture = ExtResource("6_hhfts")
+
+[node name="Label" type="Label" parent="UI/InGameUI/Hotbar/Item1/ItemSelector1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.0
+offset_top = -49.0
+offset_right = 45.0
+grow_horizontal = 2
+text = "100"
+label_settings = SubResource("LabelSettings_4p65e")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Item2" type="TextureRect" parent="UI/InGameUI/Hotbar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.363
+anchor_top = 0.014
+anchor_right = 0.637
+anchor_bottom = 0.986
+offset_left = 0.0647964
+offset_top = -0.00720596
+offset_right = -0.0648041
+offset_bottom = 0.00720215
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_syk3n")
+
+[node name="Item2Img" type="TextureRect" parent="UI/InGameUI/Hotbar/Item2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.5
+offset_top = -26.5
+offset_right = 28.5
+offset_bottom = 28.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_yvnbg")
+
+[node name="ItemSelector2" type="TextureRect" parent="UI/InGameUI/Hotbar/Item2"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -9.5
+offset_top = -16.0
+offset_right = 10.5
+grow_horizontal = 2
+texture = ExtResource("6_hhfts")
+
+[node name="Label" type="Label" parent="UI/InGameUI/Hotbar/Item2/ItemSelector2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.0
+offset_top = -49.0
+offset_right = 45.0
+grow_horizontal = 2
+text = "200"
+label_settings = SubResource("LabelSettings_4p65e")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Item3" type="TextureRect" parent="UI/InGameUI/Hotbar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.727
+anchor_top = 0.014
+anchor_right = 1.0
+anchor_bottom = 0.986
+offset_left = -0.100815
+offset_top = -0.00720596
+offset_bottom = 0.00720215
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("4_syk3n")
+
+[node name="Item3Img" type="TextureRect" parent="UI/InGameUI/Hotbar/Item3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.5
+offset_top = -26.5
+offset_right = 28.5
+offset_bottom = 28.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_4p65e")
+
+[node name="ItemSelector3" type="TextureRect" parent="UI/InGameUI/Hotbar/Item3"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -9.5
+offset_top = -16.0
+offset_right = 10.5
+grow_horizontal = 2
+texture = ExtResource("6_hhfts")
+
+[node name="Label" type="Label" parent="UI/InGameUI/Hotbar/Item3/ItemSelector3"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.0
+offset_top = -49.0
+offset_right = 45.0
+grow_horizontal = 2
+text = "300"
+label_settings = SubResource("LabelSettings_4p65e")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HUD" type="Control" parent="UI/InGameUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="TotalEnemyCountPanel" type="NinePatchRect" parent="UI/InGameUI/HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -322.0
+offset_bottom = 52.0
+grow_horizontal = 0
+texture = ExtResource("9_hhfts")
+region_rect = Rect2(0, 0, 80, 64)
+patch_margin_left = 23
+patch_margin_top = 21
+patch_margin_right = 23
+patch_margin_bottom = 23
+
+[node name="EnemyCountLabel" type="Label" parent="UI/InGameUI/HUD/TotalEnemyCountPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TOTAL ENEMIES: "
+label_settings = ExtResource("10_ishu4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NightCountPanel" type="NinePatchRect" parent="UI/InGameUI/HUD"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.128
+anchor_bottom = 0.065
+offset_right = 0.543991
+offset_bottom = -0.120003
+grow_horizontal = 2
+texture = ExtResource("9_hhfts")
+region_rect = Rect2(0, 0, 80, 64)
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="WaveCounterLabel" type="Label" parent="UI/InGameUI/HUD/NightCountPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "WAVE: 0"
+label_settings = SubResource("LabelSettings_ix3uf")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="RelicHealthDisplay" type="NinePatchRect" parent="UI/InGameUI/HUD"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.448
+anchor_right = 0.607
+anchor_bottom = 0.08
+offset_left = -114.16
+offset_right = -0.439941
+offset_bottom = 0.599998
+grow_horizontal = 2
+texture = ExtResource("9_hhfts")
+region_rect = Rect2(0, 0, 80, 64)
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="RelicHealthLabel" type="Label" parent="UI/InGameUI/HUD/RelicHealthDisplay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -114.0
+offset_right = 96.8881
+offset_bottom = 0.440002
+grow_horizontal = 2
+grow_vertical = 2
+text = "RELIC HEALTH"
+label_settings = SubResource("LabelSettings_ix3uf")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="RelicHealthBar" type="TextureProgressBar" parent="UI/InGameUI/HUD/RelicHealthDisplay"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_right = 96.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 0
+value = 100.0
+texture_over = ExtResource("10_4p65e")
+texture_progress = ExtResource("11_ishu4")
+texture_progress_offset = Vector2(2, 7)
+
+[node name="DivinityTextPanel" type="NinePatchRect" parent="UI/InGameUI/HUD"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.931
+anchor_right = 0.103
+anchor_bottom = 1.0
+offset_top = -0.288025
+offset_right = 0.343994
+grow_vertical = 0
+texture = ExtResource("9_hhfts")
+region_rect = Rect2(0, 0, 80, 64)
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="DivinityTextLabel" type="Label" parent="UI/InGameUI/HUD/DivinityTextPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "DIVINITY:"
+label_settings = SubResource("LabelSettings_ix3uf")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="DivinityCountPanel" type="NinePatchRect" parent="UI/InGameUI/HUD"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.103
+anchor_top = 0.931
+anchor_right = 0.177
+anchor_bottom = 1.0
+offset_left = 0.343994
+offset_top = -0.288025
+offset_right = 0.095993
+grow_vertical = 0
+texture = ExtResource("9_hhfts")
+region_rect = Rect2(0, 0, 80, 64)
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="DivinityCountLabel" type="Label" parent="UI/InGameUI/HUD/DivinityCountPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+label_settings = SubResource("LabelSettings_ix3uf")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="PlacementModeEnabled" type="Label" parent="UI/InGameUI/HUD"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.448
+anchor_top = 0.772
+anchor_right = 0.553
+anchor_bottom = 0.806
+offset_left = -0.160034
+offset_top = 0.23999
+offset_right = 0.23999
+offset_bottom = -0.480042
+text = "PLACING TURRET"
+label_settings = ExtResource("10_ishu4")
+
+[node name="WaveTimer" type="Label" parent="UI/InGameUI/HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1564.0
+offset_top = 1001.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TOTAL ENEMIES: "
+label_settings = ExtResource("10_ishu4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextNightOverlay" type="ColorRect" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="NightSurvivedText" type="Label" parent="UI/NextNightOverlay"]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.443
+anchor_top = 0.206
+anchor_right = 0.557
+anchor_bottom = 0.244
+offset_left = 0.439941
+offset_top = 0.519989
+offset_right = -0.440063
+offset_bottom = -0.52002
+grow_horizontal = 2
+text = "NIGHT SURVIVED"
+label_settings = ExtResource("13_yvnbg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TotalKillCounter" type="Label" parent="UI/NextNightOverlay"]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.339
+anchor_top = 0.584
+anchor_right = 0.661
+anchor_bottom = 0.655
+offset_left = 0.119995
+offset_top = 0.279968
+offset_right = -0.119995
+offset_bottom = -0.400024
+grow_horizontal = 2
+grow_vertical = 0
+text = "TOTAL SOULS SAVED: {}"
+label_settings = SubResource("LabelSettings_ishu4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PressEnterLabel" type="Label" parent="UI/NextNightOverlay"]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.339
+anchor_top = 0.662
+anchor_right = 0.661
+anchor_bottom = 0.732
+offset_left = 0.119995
+offset_top = 0.039917
+offset_right = -0.119995
+offset_bottom = 0.439941
+grow_horizontal = 2
+grow_vertical = 0
+text = "PRESS ENTER"
+label_settings = SubResource("LabelSettings_cnhra")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverDialog" type="ColorRect" parent="UI"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GameOverLabel1" type="Label" parent="UI/GameOverDialog"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.294
+anchor_top = 0.128
+anchor_right = 0.706
+anchor_bottom = 0.194
+offset_left = -0.47998
+offset_top = -0.240005
+offset_right = 0.47998
+offset_bottom = -0.520004
+grow_horizontal = 2
+text = "THE RELIC HAS BEEN DESTROYED"
+label_settings = ExtResource("14_yvnbg")
+
+[node name="GameOverLabel2" type="Label" parent="UI/GameOverDialog"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.361
+anchor_top = 0.223
+anchor_right = 0.639
+anchor_bottom = 0.288
+offset_left = -0.120056
+offset_top = -0.340012
+offset_right = 0.119873
+offset_bottom = 0.459991
+grow_horizontal = 2
+grow_vertical = 2
+text = "THE TOWN IS OVERRUN"
+label_settings = ExtResource("14_yvnbg")
+
+[node name="GameOverLabel3" type="Label" parent="UI/GameOverDialog"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.385
+anchor_top = 0.327
+anchor_right = 0.615
+anchor_bottom = 0.393
+offset_left = 6.29999
+offset_top = -0.160034
+offset_right = -6.30005
+offset_bottom = -0.440002
+grow_horizontal = 2
+grow_vertical = 0
+text = "YOU HAVE FAILED."
+label_settings = ExtResource("14_yvnbg")
+
+[node name="GameOverLabel4" type="Label" parent="UI/GameOverDialog"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.237
+anchor_top = 0.697
+anchor_right = 0.763
+anchor_bottom = 0.763
+offset_left = 262.84
+offset_top = 0.23999
+offset_right = -262.84
+offset_bottom = -0.0400391
+grow_horizontal = 2
+grow_vertical = 0
+text = "PRESS \"R\" TO RESTART FROM NIGHT ONE."
+label_settings = ExtResource("14_yvnbg")
+
+[node name="MainEnvironment" parent="." instance=ExtResource("5_syvb6")]
+
+[node name="SpawnedTowers" type="Node" parent="."]
+
+[node name="Managers" type="Node" parent="."]
+
+[node name="RoomSpawnManager" type="Node" parent="Managers"]
+
+[node name="GameManager" type="Node3D" parent="Managers" node_paths=PackedStringArray("nightCountLabel", "enemyCounterLabel", "nightTimerLabel", "gardenDoor", "catacombDoor")]
+script = ExtResource("14_drhew")
+nightCountLabel = NodePath("../../UI/InGameUI/HUD/NightCountPanel/WaveCounterLabel")
+enemyCounterLabel = NodePath("../../UI/InGameUI/HUD/TotalEnemyCountPanel/EnemyCountLabel")
+nightTimerLabel = NodePath("../../UI/InGameUI/HUD/WaveTimer")
+gardenDoor = NodePath("../../GardenGate")
+catacombDoor = NodePath("../../CatacombGate")
+
+[node name="Other Lights" type="Node" parent="."]
+
+[node name="MoonLight" type="DirectionalLight3D" parent="Other Lights"]
+transform = Transform3D(0.161432, 0.907888, 0.386884, -0.409246, -0.295145, 0.86337, 0.89803, -0.297706, 0.323904, 19.8143, 26.8805, -19.6154)
+light_color = Color(0.842097, 0.957559, 0.999734, 1)
+light_energy = 0.122
+light_indirect_energy = 0.951
+shadow_enabled = true
+sky_mode = 1
+
+[node name="TurretBox" type="MeshInstance3D" parent="."]
+material_override = ExtResource("3_362tc")
+mesh = SubResource("BoxMesh_8kk8j")
+
+[node name="Skybox" parent="." instance=ExtResource("21_syk3n")]
+transform = Transform3D(244.367, 0, 0, 0, 244.367, 0, 0, 0, 244.367, 0.0312347, -15.0476, -0.139694)
+skeleton = NodePath("")
+
+[node name="ChurchCourtyard" parent="." instance=ExtResource("14_pxo5q")]
+
+[node name="ChurchGroup" parent="ChurchCourtyard" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.325011)
+
+[node name="Church Collider" parent="ChurchCourtyard/ChurchGroup" index="2"]
+visible = false
+
+[node name="ChurchLanternDoor" parent="ChurchCourtyard/Props" index="24"]
+transform = Transform3D(1, 0, -4.37114e-08, 0, 1, 0, 4.37114e-08, 0, 1, -5.05093, 6.44315, -2.47928)
+
+[node name="ChurchLanternDoor2" parent="ChurchCourtyard/Props" index="25"]
+transform = Transform3D(1, 0, -4.37114e-08, 0, 1, 0, 4.37114e-08, 0, 1, -5.05093, 6.44315, 2.43297)
+
+[node name="StaticBody3D" parent="ChurchCourtyard/Courtyard" index="0"]
+visible = false
+
+[node name="ChurchDoorFinal" parent="ChurchCourtyard" index="7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -7.81252, 2.46278, 0.256029)
+
+[node name="AngelRelic" parent="." instance=ExtResource("21_cnhra")]
+transform = Transform3D(-5.02681e-08, 0, 1.15, 0, 1.15, 0, -1.15, 0, -5.02681e-08, -47.7363, 3.3, 0)
+
+[node name="AtlasTower" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.066, 0, 1.60962e-07, 0, 1.066, 0, -1.60962e-07, 0, -1.066, -27.5963, 2.46482, 4.50095)
+mesh = ExtResource("20_8kk8j")
+surface_material_override/0 = SubResource("StandardMaterial3D_syk3n")
+surface_material_override/1 = SubResource("StandardMaterial3D_362tc")
+
+[node name="Graveyard" parent="." instance=ExtResource("27_dll0j")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 136.636, -0.871, -0.995)
+
+[node name="Catacombs" parent="." instance=ExtResource("29_dll0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.0451, -0.62734, 125.583)
+
+[node name="GraveyardSpawn" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.639, 7.4874, 5.58848)
+
+[node name="CatacombSpawn" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.2712, -3.4063, 180.353)
+
+[node name="GardenSpawn" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.0532, 0.513333, -186.763)
+
+[node name="Decals" type="Node" parent="."]
+
+[node name="BloodSplat" type="Decal" parent="Decals"]
+transform = Transform3D(-9.62224e-08, 0, -2.20131, 0, 2.20131, 0, 2.20131, 0, -9.62224e-08, 9.08708, 1.04047, -0.109448)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat9" type="Decal" parent="Decals"]
+transform = Transform3D(1.5915, 0, -1.52082, 0, 2.20131, 0, 1.52082, 0, 1.5915, 15.5163, 1.04047, -4.80872)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat10" type="Decal" parent="Decals"]
+transform = Transform3D(1.5915, 0, -1.52082, 0, 2.20131, 0, 1.52082, 0, 1.5915, 21.8529, 1.04047, -13.0117)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat11" type="Decal" parent="Decals"]
+transform = Transform3D(2.10664, 0, -0.638602, 0, 2.20131, 0, 0.638602, 0, 2.10664, 27.3607, 1.04047, -22.11)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat17" type="Decal" parent="Decals"]
+transform = Transform3D(1.16208, 0, 1.86958, 0, 2.20131, 0, -1.86958, 0, 1.16208, 30.3892, 1.04047, -12.5376)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat18" type="Decal" parent="Decals"]
+transform = Transform3D(1.53222, 0, 1.58052, 0, 2.20131, 0, -1.58052, 0, 1.53222, 36.6914, 1.04047, -8.51251)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat19" type="Decal" parent="Decals"]
+transform = Transform3D(1.53222, 0, 1.58052, 0, 2.20131, 0, -1.58052, 0, 1.53222, 40.3507, 1.04047, -3.01402)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat20" type="Decal" parent="Decals"]
+transform = Transform3D(0.046216, 0, 2.20082, 0, 2.20131, 0, -2.20082, 0, 0.046216, 44.9998, 1.04047, -0.179251)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat21" type="Decal" parent="Decals"]
+transform = Transform3D(0.046216, 0, 2.20082, 0, 2.20131, 0, -2.20082, 0, 0.046216, 54.9481, 1.04047, -0.179251)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat22" type="Decal" parent="Decals"]
+transform = Transform3D(0.046216, 0, 2.20082, 0, 2.20131, 0, -2.20082, 0, 0.046216, 65.1832, 1.04047, -0.179251)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat23" type="Decal" parent="Decals"]
+transform = Transform3D(0.046216, 0, 2.20082, 0, 2.20131, 0, -2.20082, 0, 0.046216, 73.4972, 1.04047, -0.179251)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat24" type="Decal" parent="Decals"]
+transform = Transform3D(-1.26038, 0, 1.80477, 0, 2.20131, 0, -1.80477, 0, -1.26038, 81.9459, 0.668153, -1.46032)
+size = Vector3(1.64218, 2.49408, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat12" type="Decal" parent="Decals"]
+transform = Transform3D(2.10664, 0, -0.638602, 0, 2.20131, 0, 0.638602, 0, 2.10664, 28.0392, -0.295548, -32.8141)
+size = Vector3(1.28943, 1.53317, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat13" type="Decal" parent="Decals"]
+transform = Transform3D(2.20098, 0, 0.0381876, 0, 2.20131, 0, -0.0381876, 0, 2.20098, 29.9085, -0.295548, -43.0418)
+size = Vector3(1.28943, 1.53317, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat14" type="Decal" parent="Decals"]
+transform = Transform3D(2.20098, 0, 0.0381876, 0, 2.20131, 0, -0.0381876, 0, 2.20098, 29.9085, -0.295548, -52.7255)
+size = Vector3(1.28943, 1.53317, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat15" type="Decal" parent="Decals"]
+transform = Transform3D(2.20098, 0, 0.0381876, 0, 2.20131, 0, -0.0381876, 0, 2.20098, 29.9085, -0.295548, -62.7885)
+size = Vector3(1.28943, 1.53317, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat16" type="Decal" parent="Decals"]
+transform = Transform3D(2.20098, 0, 0.0381876, 0, 2.20131, 0, -0.0381876, 0, 2.20098, 29.9085, -0.295548, -75.4001)
+size = Vector3(1.28943, 1.53317, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat2" type="Decal" parent="Decals"]
+transform = Transform3D(2.20131, 0, 0, 0, 2.20131, 0, 0, 0, 2.20131, 28.9972, 1.04047, 57.4378)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat3" type="Decal" parent="Decals"]
+transform = Transform3D(2.20131, 0, 0, 0, 2.20131, 0, 0, 0, 2.20131, 28.9972, 1.04047, 48.1027)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat4" type="Decal" parent="Decals"]
+transform = Transform3D(2.20131, 0, 0, 0, 2.20131, 0, 0, 0, 2.20131, 28.9972, 1.04047, 36.9345)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat5" type="Decal" parent="Decals"]
+transform = Transform3D(1.90639, 0, 1.10066, 0, 2.20131, 0, -1.10066, 0, 1.90639, 25.5358, 1.04047, 28.4272)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat6" type="Decal" parent="Decals"]
+transform = Transform3D(1.90639, 0, 1.10066, 0, 2.20131, 0, -1.10066, 0, 1.90639, 20.7409, 1.04047, 19.52)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat7" type="Decal" parent="Decals"]
+transform = Transform3D(1.90639, 0, 1.10066, 0, 2.20131, 0, -1.10066, 0, 1.90639, 16.0116, 1.04047, 11.1578)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="BloodSplat8" type="Decal" parent="Decals"]
+transform = Transform3D(1.90639, 0, 1.10066, 0, 2.20131, 0, -1.10066, 0, 1.90639, 11.3248, 1.04047, 3.3618)
+size = Vector3(1.28943, 4.08093, 3.91284)
+texture_albedo = ExtResource("27_ishu4")
+distance_fade_enabled = true
+cull_mask = 128
+
+[node name="Garden" parent="." instance=ExtResource("29_s8x5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.1412, -0.695182, -127.771)
+
+[node name="NavigationLink3D" type="NavigationLink3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.94, 0, -64.4259)
+start_position = Vector3(0, 0, -5.565)
+end_position = Vector3(0, 0, 8.035)
+
+[node name="NavigationLink3D2" type="NavigationLink3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.94, 0, 66.9856)
+start_position = Vector3(0, 0.355, -6.15)
+end_position = Vector3(0, -0.12, -2.7)
+
+[node name="GardenGate" parent="." instance=ExtResource("28_cnhra")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 29.1945, 4.4293, -62.4738)
+
+[node name="CatacombGate" parent="." instance=ExtResource("28_cnhra")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 28.9808, 4.4293, 62.4704)
+
+[node name="Garden2" parent="." instance=ExtResource("29_s8x5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.1945, -0.80553, -127.442)
+
+[editable path="PlayerBody"]
+[editable path="ChurchCourtyard"]

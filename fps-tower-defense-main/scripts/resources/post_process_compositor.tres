@@ -1,0 +1,17 @@
+[gd_resource type="Compositor" load_steps=3 format=3 uid="uid://w14ck1w3xf3n"]
+
+[ext_resource type="Script" uid="uid://cj6btg412bxm2" path="res://scripts/postprocess/PixelizeEffect.cs" id="1_00uf7"]
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_00uf7"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("1_00uf7")
+ShaderCode = "  "
+metadata/_custom_type_script = "uid://cj6btg412bxm2"
+
+[resource]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_00uf7")])

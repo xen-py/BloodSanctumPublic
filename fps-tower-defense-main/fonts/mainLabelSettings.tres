@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bh5lq7xmij3f2"]
+
+[ext_resource type="FontFile" uid="uid://dtaqvbu8j10ng" path="res://fonts/DoubleHomicide.ttf" id="1_khuni"]
+
+[resource]
+font = ExtResource("1_khuni")
+font_size = 36

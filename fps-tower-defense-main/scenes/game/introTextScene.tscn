@@ -1,0 +1,106 @@
+[gd_scene load_steps=5 format=3 uid="uid://b3er8e5vlsqno"]
+
+[ext_resource type="FontFile" uid="uid://dtaqvbu8j10ng" path="res://fonts/DoubleHomicide.ttf" id="1_lwwtl"]
+[ext_resource type="Script" uid="uid://bvgthgcwsn674" path="res://scenes/game/IntroLabelPrintout.cs" id="2_lwwtl"]
+[ext_resource type="AudioStream" uid="uid://c80wu5jwnidrb" path="res://audio/sfx/Game u.i/textWrite.mp3" id="3_ewpng"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hr8km"]
+font = ExtResource("1_lwwtl")
+font_size = 61
+font_color = Color(1, 0, 0, 1)
+
+[node name="IntroTextScene" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextBG" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("Label1", "Label2", "Label3", "Label4", "TypingSound")]
+z_index = -2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("2_lwwtl")
+Label1 = NodePath("Label")
+Label2 = NodePath("Label2")
+Label3 = NodePath("Label3")
+Label4 = NodePath("Label4")
+TypingSound = NodePath("../../AudioStreamPlayer")
+
+[node name="Label" type="Label" parent="CanvasLayer/TextBG"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -960.0
+offset_top = 113.0
+offset_right = 960.0
+offset_bottom = 350.0
+grow_horizontal = 2
+text = "THE UNDERWORLD IS FULL. SOULS ARE TRAPPED IN THEIR BODIES, 
+UNABLE TO BE FREED."
+label_settings = SubResource("LabelSettings_hr8km")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+justification_flags = 171
+uppercase = true
+
+[node name="Label2" type="Label" parent="CanvasLayer/TextBG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 395.0
+offset_bottom = -493.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU ARE A PRIEST IN ONE OF THE FEW REMAINING SANCTUARIES. 
+THE RELIC YOU CONTAIN IN YOUR CHURCH IS PROTECTING THE ENTIRE 
+TOWN FROM THE HORDES OF UNDEAD FLOODING FROM YOUR HOLY GROUNDS."
+label_settings = SubResource("LabelSettings_hr8km")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+justification_flags = 171
+uppercase = true
+
+[node name="Label3" type="Label" parent="CanvasLayer/TextBG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 670.0
+offset_bottom = -299.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "DESTROY THEIR CORRUPTED BODIES, AND FREE THEIR SOULS."
+label_settings = SubResource("LabelSettings_hr8km")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+justification_flags = 171
+uppercase = true
+
+[node name="Label4" type="Label" parent="CanvasLayer/TextBG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 863.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PRESS ENTER"
+label_settings = SubResource("LabelSettings_hr8km")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+justification_flags = 171
+uppercase = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_ewpng")
+pitch_scale = 0.5
+mix_target = 1

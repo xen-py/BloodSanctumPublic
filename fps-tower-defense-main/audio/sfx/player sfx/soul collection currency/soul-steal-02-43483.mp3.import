@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bwitud3nvdotk"
+path="res://.godot/imported/soul-steal-02-43483.mp3-a0b967a4e29cebb12d164d1560c62228.mp3str"
+
+[deps]
+
+source_file="res://audio/sfx/player sfx/soul collection currency/soul-steal-02-43483.mp3"
+dest_files=["res://.godot/imported/soul-steal-02-43483.mp3-a0b967a4e29cebb12d164d1560c62228.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

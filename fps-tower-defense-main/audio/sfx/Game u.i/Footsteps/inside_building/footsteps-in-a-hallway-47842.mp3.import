@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ugijlkk2l1ut"
+path="res://.godot/imported/footsteps-in-a-hallway-47842.mp3-b740eb0becf4fd5558a43b77f2a3bb7c.mp3str"
+
+[deps]
+
+source_file="res://audio/sfx/Game u.i/Footsteps/inside_building/footsteps-in-a-hallway-47842.mp3"
+dest_files=["res://.godot/imported/footsteps-in-a-hallway-47842.mp3-b740eb0becf4fd5558a43b77f2a3bb7c.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

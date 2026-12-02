@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" load_steps=2 format=3 uid="uid://dve6oh8sglloh"]
+
+[ext_resource type="Script" uid="uid://cdoj52nq4yl6u" path="res://scripts/resources/EnemySpawnData.cs" id="1_rax51"]
+
+[resource]
+script = ExtResource("1_rax51")
+SpawnList = Dictionary[int, String]({
+1: "zombie",
+2: "zombie",
+3: "demon",
+4: "zombie",
+5: "demon",
+6: "zombie",
+7: "demon",
+8: "zombie",
+10: "demon",
+11: "demon",
+12: "zombie",
+13: "demon",
+14: "zombie",
+15: "demon",
+18: "zombie",
+19: "zombie",
+20: "lich",
+21: "zombie",
+22: "zombie"
+})
+metadata/_custom_type_script = "uid://cdoj52nq4yl6u"

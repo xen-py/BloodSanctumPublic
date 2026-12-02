@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bcl6672w6rsdo"]
+
+[ext_resource type="PackedScene" uid="uid://cb43fraqd7sw5" path="res://prefabs/player/flintlock.gltf" id="1_3alsx"]
+[ext_resource type="Texture2D" uid="uid://dmpuvs13js6ta" path="res://prefabs/player/PistolBake.png" id="2_ed7hf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ed7hf"]
+cull_mode = 2
+albedo_texture = ExtResource("2_ed7hf")
+metallic = 0.93
+roughness = 0.23
+
+[node name="flintlock" instance=ExtResource("1_3alsx")]
+
+[node name="Skeleton3D" parent="PistolRig" index="0"]
+bones/1/rotation = Quaternion(-0.772835, -7.79573e-07, 1.43616e-06, 0.634607)
+
+[node name="PistolFInal" parent="PistolRig/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_ed7hf")

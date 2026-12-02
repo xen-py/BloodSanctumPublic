@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://qc0glqabnnk4"
+path="res://.godot/imported/zapsplat_church_bells.mp3-ade8c9f4915ba777c164201d816e7f34.mp3str"
+
+[deps]
+
+source_file="res://audio/sfx/Game u.i/zapsplat_church_bells.mp3"
+dest_files=["res://.godot/imported/zapsplat_church_bells.mp3-ade8c9f4915ba777c164201d816e7f34.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

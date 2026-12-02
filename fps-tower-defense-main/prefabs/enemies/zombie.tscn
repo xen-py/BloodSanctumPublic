@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://db3mmjxxk3fm3"]
+
+[ext_resource type="Script" uid="uid://dxslyvcswmvv3" path="res://scripts/enemies/Enemy.cs" id="1_b21v0"]
+[ext_resource type="AudioStream" uid="uid://dqxynxtosu0ax" path="res://audio/sfx/enemies/zombie/on_death/choke.mp3" id="2_1lvrf"]
+[ext_resource type="AudioStream" uid="uid://c3m4v50sonw3f" path="res://audio/sfx/enemies/zombie/on_death/squish.wav" id="3_e1008"]
+[ext_resource type="FontFile" uid="uid://dtaqvbu8j10ng" path="res://fonts/DoubleHomicide.ttf" id="3_tbnci"]
+[ext_resource type="Script" uid="uid://04cs0h2vyjj" path="res://scripts/player/ClimbAssist.cs" id="6_km8nb"]
+[ext_resource type="PackedScene" uid="uid://d1nlnnpmjmaiv" path="res://models/Enemies/xenpy_zombie/zombie.tscn" id="19_e1008"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lrwn2"]
+
+[node name="Enemy" type="CharacterBody3D" node_paths=PackedStringArray("AnimationPlayer", "zombieMesh") groups=["Enemies"]]
+script = ExtResource("1_b21v0")
+maxHealth = 100
+currentSpeed = 1.0
+killValue = 10
+damage = 10
+DeathSFX = Array[AudioStream]([ExtResource("2_1lvrf"), ExtResource("3_e1008")])
+AnimationPlayer = NodePath("zombie/AnimationPlayer")
+WalkAnimation = "ZombieWalk"
+AttackAnimation = "ZombieAttack"
+DieAnimation = "ZombieDeath"
+zombieMesh = NodePath("zombie/ZombieRig/Skeleton3D/Zombie_001")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_lrwn2")
+
+[node name="ProjectileTarget" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 1.5, -0.009)
+
+[node name="HealthDisplay" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+billboard = 2
+text = "Health = 100"
+font = ExtResource("3_tbnci")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+height = 2.0
+debug_path_custom_color = Color(1, 0, 0, 1)
+debug_path_custom_point_size = 25.15
+
+[node name="ClimbAssist" type="Node3D" parent="." node_paths=PackedStringArray("SnapTarget")]
+script = ExtResource("6_km8nb")
+AutomaticAssist = false
+MaxStepHeight = 0.9
+SnapTarget = NodePath("..")
+
+[node name="zombie" parent="." instance=ExtResource("19_e1008")]
+
+[node name="SlowTimer" type="Timer" parent="."]
+one_shot = true
+
+[editable path="zombie"]

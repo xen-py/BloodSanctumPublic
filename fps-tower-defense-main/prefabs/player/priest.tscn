@@ -1,0 +1,79 @@
+[gd_scene load_steps=6 format=3 uid="uid://03qbylhqa7xq"]
+
+[ext_resource type="PackedScene" uid="uid://2yxjj8hpvuv0" path="res://models/Priest/Priest.gltf" id="1_68k67"]
+[ext_resource type="Texture2D" uid="uid://c7vv0i6rv68mv" path="res://prefabs/player/PriestBake.png" id="2_b0mci"]
+[ext_resource type="Script" uid="uid://bj1d7nq6rht4k" path="res://prefabs/player/Priest.cs" id="2_ogdpb"]
+[ext_resource type="PackedScene" uid="uid://bcl6672w6rsdo" path="res://prefabs/player/flintlock.tscn" id="3_mdwug"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mdwug"]
+albedo_texture = ExtResource("2_b0mci")
+
+[node name="PriestArms" node_paths=PackedStringArray("armAnimationPlayer", "pistolAnimationPlayer", "pistolObject") instance=ExtResource("1_68k67")]
+script = ExtResource("2_ogdpb")
+armAnimationPlayer = NodePath("AnimationPlayer")
+drawItemAnimation = "PistolDraw"
+fireItemAnimation = "PistolFire"
+idleItemAnimation = "PistolIdle"
+prayerAnimation = "Pray"
+pistolAnimationPlayer = NodePath("PreistRig/Skeleton3D/RightHand/PistolOffsetOrigin/flintlock/AnimationPlayer")
+fireAnimation = "FlintlockFire"
+pistolObject = NodePath("PreistRig/Skeleton3D/RightHand/PistolOffsetOrigin/flintlock")
+
+[node name="Skeleton3D" parent="PreistRig" index="0"]
+bones/2/rotation = Quaternion(-0.0879227, 0.69382, -0.403381, 0.590057)
+bones/3/rotation = Quaternion(0.152457, 0.0361012, -0.0318952, 0.987135)
+bones/5/rotation = Quaternion(-0.169225, -0.590108, 0.392718, 0.684769)
+bones/6/rotation = Quaternion(0.152456, -0.0361014, 0.0318952, 0.987135)
+bones/7/position = Vector3(1.0526, 2.03766, 0.0557826)
+bones/7/rotation = Quaternion(0.258668, -0.658097, 0.658097, -0.258668)
+bones/8/position = Vector3(-7.17631e-08, -5.40736e-08, 1.01586e-07)
+bones/8/rotation = Quaternion(0.797544, 0.0905025, -0.0450912, 0.594727)
+bones/9/rotation = Quaternion(0.282503, -0.00633352, 0.0663706, 0.956947)
+bones/13/rotation = Quaternion(0.128909, 0.000908058, -0.0506998, 0.990359)
+bones/15/rotation = Quaternion(-0.0188622, -0.0104983, 0.0112693, 0.999703)
+bones/17/rotation = Quaternion(0.0901181, 0.0164173, -0.175873, 0.980142)
+bones/21/rotation = Quaternion(0.264676, -0.0258955, -0.334739, 0.904006)
+bones/25/rotation = Quaternion(0.271813, -0.092933, 0.382523, 0.878156)
+bones/26/rotation = Quaternion(-0.069147, 0.0180421, -0.273611, 0.959182)
+bones/28/position = Vector3(0.0140921, -0.224095, -0.412806)
+bones/28/rotation = Quaternion(0.999692, 0, 0.0248205, 0)
+bones/29/position = Vector3(-1.0526, 2.03766, 0.0557826)
+bones/29/rotation = Quaternion(-0.258668, -0.658097, 0.658097, 0.258668)
+bones/30/position = Vector3(2.32137e-07, -7.43482e-08, -1.0926e-07)
+bones/30/rotation = Quaternion(0.797544, -0.0905025, 0.0450913, 0.594727)
+bones/31/rotation = Quaternion(0.282503, 0.00633351, -0.0663706, 0.956947)
+bones/32/rotation = Quaternion(-0.0106601, 0.00127139, -0.0137984, 0.999847)
+bones/33/rotation = Quaternion(0.0222399, -0.00522271, -0.00124063, 0.999738)
+bones/35/position = Vector3(0.00843906, 0.192235, -0.000604461)
+bones/35/rotation = Quaternion(0.128909, -0.000908014, 0.0506998, 0.990359)
+bones/36/rotation = Quaternion(0.173671, 0.000695214, 0.0309362, 0.984317)
+bones/37/rotation = Quaternion(-0.0188623, 0.0104986, -0.0112693, 0.999703)
+bones/39/position = Vector3(-0.02727, 0.187104, -0.0241329)
+bones/39/rotation = Quaternion(0.090118, -0.0164174, 0.175873, 0.980142)
+bones/40/rotation = Quaternion(0.120522, 0.019263, -0.000731657, 0.992524)
+bones/41/rotation = Quaternion(0.0392611, -0.0362832, 0.0677959, 0.996266)
+bones/43/position = Vector3(-0.0576875, 0.170497, -0.0505157)
+bones/43/rotation = Quaternion(0.264676, 0.0258955, 0.334739, 0.904006)
+bones/44/rotation = Quaternion(-0.108478, 0.00619516, -0.0717344, 0.991488)
+bones/45/rotation = Quaternion(0.0172549, 0.0126041, 0.0195779, 0.99958)
+bones/47/position = Vector3(0.0346504, 0.0450872, 0.0212684)
+bones/47/rotation = Quaternion(0.271813, 0.092933, -0.382523, 0.878156)
+bones/48/rotation = Quaternion(-0.0691461, -0.0180417, 0.273611, 0.959182)
+bones/50/position = Vector3(0.155276, -0.4243, -0.485883)
+
+[node name="PreistArms" parent="PreistRig/Skeleton3D" index="0"]
+material_override = SubResource("StandardMaterial3D_mdwug")
+
+[node name="RightHand" type="BoneAttachment3D" parent="PreistRig/Skeleton3D" index="1"]
+transform = Transform3D(-0.839662, -0.495382, 0.222629, 0.535477, -0.82359, 0.186987, 0.0907253, 0.276218, 0.956803, -1.0526, 2.03766, 0.0557827)
+bone_name = "hand.R"
+bone_idx = 30
+
+[node name="PistolOffsetOrigin" type="Node3D" parent="PreistRig/Skeleton3D/RightHand" index="0"]
+transform = Transform3D(-0.398274, 0.917009, -0.0217567, 0.0875028, 0.0615935, 0.994259, 0.913083, 0.394083, -0.104772, -2.47589, -0.990983, -0.436043)
+
+[node name="flintlock" parent="PreistRig/Skeleton3D/RightHand/PistolOffsetOrigin" index="0" instance=ExtResource("3_mdwug")]
+transform = Transform3D(-0.992631, 0, -0.121176, 0, 1, 0, 0.121176, 0, -0.992631, -0.379367, 2.57121, 1.27193)
+visible = false
+
+[editable path="PreistRig/Skeleton3D/RightHand/PistolOffsetOrigin/flintlock"]

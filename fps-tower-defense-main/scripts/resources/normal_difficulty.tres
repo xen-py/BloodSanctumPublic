@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SessionData" load_steps=2 format=3 uid="uid://b8vx5jn7w8m5s"]
+
+[ext_resource type="Script" uid="uid://to8f1n84dwld" path="res://resources/SessionData.cs" id="1_i5ekd"]
+
+[resource]
+script = ExtResource("1_i5ekd")
+metadata/_custom_type_script = "uid://to8f1n84dwld"

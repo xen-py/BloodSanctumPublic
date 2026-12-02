@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=3 uid="uid://cac2204qpr8j3"]
+
+[ext_resource type="Environment" uid="uid://rh6ad8b4ckd1" path="res://environments/Dark Sky/DarkSky.tres" id="1_2plp0"]
+[ext_resource type="CameraAttributesPhysical" uid="uid://cy72tbp1gb80p" path="res://environments/Dark Sky/camAttr.tres" id="2_w6sgj"]
+[ext_resource type="Compositor" uid="uid://w14ck1w3xf3n" path="res://scripts/resources/post_process_compositor.tres" id="3_3b63i"]
+
+[node name="MainEnvironment" type="WorldEnvironment"]
+environment = ExtResource("1_2plp0")
+camera_attributes = ExtResource("2_w6sgj")
+compositor = ExtResource("3_3b63i")
